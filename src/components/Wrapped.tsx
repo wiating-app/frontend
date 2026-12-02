@@ -89,7 +89,9 @@ const Wrapped = ({
         <>
           <div className="space-y-2">
             <div className="text-center">
-              <h2 className="mb-1 text-4xl font-bold text-gray-900">Twój rok {stats.year} w Wiating</h2>
+              <h2 className="mb-1 text-4xl font-bold text-gray-900">
+                Twój rok {stats.year} w {config.branding.siteName}
+              </h2>
               <p className="pb-1 text-base text-gray-600">Podsumowanie Twojej aktywności</p>
             </div>
 

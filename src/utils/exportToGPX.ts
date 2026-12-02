@@ -1,7 +1,7 @@
 import { Config, Location } from '../typings'
 
 const exportToGPX = (locations: Location[], config: Config): void => {
-  const { locationTypes } = config
+  const { locationTypes, branding } = config
   // Currently only polish language is supported.
   try {
     const today = new Date()
@@ -10,12 +10,12 @@ const exportToGPX = (locations: Location[], config: Config): void => {
 
     const header = [
       '<?xml version="1.0" encoding="UTF-8"?>',
-      '<gpx version="1.1" creator="Wiating" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">',
+      `<gpx version="1.1" creator="${branding.siteName}" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">`,
       '  <metadata>',
-      '    <name>Wiating</name>',
-      `    <desc>Eksport z aplikacji Wiating z dnia ${date}.</desc>`,
-      '    <link href="https://wiating.eu">',
-      '      <text>Wiating</text>',
+      `    <name>${branding.siteName}</name>`,
+      `    <desc>Eksport z aplikacji ${branding.siteName} z dnia ${date}.</desc>`,
+      `    <link href="${process.env.FRONTEND_BASE_URL}">`,
+      `      <text>${branding.siteName}</text>`,
       '    </link>',
       `    <time>${isoTime}</time>`,
       '  </metadata>',
@@ -27,10 +27,10 @@ const exportToGPX = (locations: Location[], config: Config): void => {
         ...acc,
         `  <wpt lat="${location.location.lat}" lon="${location.location.lng}">`,
         `    <name>${location.name}</name>`,
-        `    <link href="https://wiating.eu/location/${location.id}">`,
-        '      <text>wiating.eu</text>',
+        `    <link href="${process.env.FRONTEND_BASE_URL}/location/${location.id}">`,
+        `      <text>${branding.siteName}</text>`,
         '    </link>',
-        `    <sym>https://wiating.eu/location-icons/${location.type}.svg</sym>`,
+        `    <sym>${process.env.FRONTEND_BASE_URL}/location-icons/${location.type}.svg</sym>`,
         `    <desc>[${locationTypes.find(item => item.id === location.type)?.label.pl || ''}] ${location.description || ''} || Wskazówki dojścia: ${location.directions || 'Brak informacji.'} || Dostęp do wody: ${!location.water_exists ? 'brak.' : location.water_comment || 'jest.'} || Dostęp do ognia: ${!location.fire_exists ? 'brak.' : location.fire_comment || 'jest.'}</desc>`,
         '  </wpt>',
       ],
@@ -49,7 +49,7 @@ const exportToGPX = (locations: Location[], config: Config): void => {
 
     const downloadLink = document.createElement('a')
     downloadLink.href = buildedURI
-    downloadLink.download = `wiating-${date}.gpx`
+    downloadLink.download = `${branding.siteId}-${date}.gpx`
     document.body.appendChild(downloadLink)
     downloadLink.click()
     document.body.removeChild(downloadLink)

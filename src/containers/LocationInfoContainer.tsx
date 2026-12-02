@@ -1,6 +1,6 @@
 import React from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Helmet } from 'react-helmet'
+import { Helmet } from 'react-helmet-async'
 import { useHistory, useLocation, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { getPoint } from '../api/getPoint'
@@ -9,6 +9,7 @@ import Loader from '../components/Loader'
 import LocationInfo from '../components/LocationInfo'
 import LocationPhotos from '../components/LocationPhotos'
 import useAuth0 from '../utils/useAuth0'
+import useConfig from '../utils/useConfig'
 import useLanguage from '../utils/useLanguage'
 
 const LocationInfoContainer: React.FC = () => {
@@ -18,6 +19,7 @@ const LocationInfoContainer: React.FC = () => {
   const { search } = location
   const { translations } = useLanguage()
   const { isModerator, requireAuth } = useAuth0()
+  const { branding } = useConfig()
 
   const {
     data: locationData,
@@ -69,8 +71,10 @@ const LocationInfoContainer: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>{locationData.name || 'Location'} | Wiating</title>
-        <meta property="og:title" content={`${locationData.name || 'Location'} | Wiating`} />
+        <title>
+          {locationData.name || 'Location'} | {branding.siteName}
+        </title>
+        <meta property="og:title" content={`${locationData.name || 'Location'} | ${branding.siteName}`} />
         <meta property="description" content={locationData.description || ''} />
         <meta property="og:description" content={locationData.description || ''} />
         {locationData.images && locationData.images[0] && (

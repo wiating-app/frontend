@@ -16,7 +16,7 @@ const exportToKML = (locations: Location[], config: Config): void => {
       '<kml xmlns="http://www.opengis.net/kml/2.2">',
       '  <Document>',
       `    <name>${branding.siteName}</name>`,
-      `    <description>Eksport z aplikacji ${branding.siteName} Wiating z dnia ${date}.</description>`,
+      `    <description>Eksport z aplikacji ${branding.siteName} z dnia ${date}.</description>`,
       ...locationTypes.reduce(
         (acc: string[], { id, iconId }) => [
           ...acc,
