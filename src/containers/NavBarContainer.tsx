@@ -23,7 +23,7 @@ const NavBarContainer = () => {
   const [activeTypes] = useRecoilState(activeTypesState)
   const { faq, termsAndConditions } = useConfig()
 
-  const { loginWithRedirect, user, isLoggedIn, isModerator, logout } = useAuth0()
+  const { loginWithRedirect, user, isLoggedIn, isModerator, canSeeWrapped, logout } = useAuth0()
   const { requireOnline } = useOfflineStatus()
 
   const searchMutation = useMutation({
@@ -98,10 +98,14 @@ const NavBarContainer = () => {
             label: translations.history,
             url: '/history',
           },
-          {
-            label: translations.wrapped,
-            url: '/wrapped',
-          },
+          ...(canSeeWrapped
+            ? [
+                {
+                  label: translations.wrapped,
+                  url: '/wrapped',
+                },
+              ]
+            : []),
           {
             label: (
               <>
