@@ -14,7 +14,7 @@ const WrappedContainer = () => {
 
   const {
     data: stats,
-    isInitialLoading: isLoading,
+    isLoading,
     isError,
   } = useQuery({
     queryKey: ['wrapped'],
