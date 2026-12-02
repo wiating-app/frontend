@@ -49,7 +49,7 @@ const exportToGPX = (locations: Location[], config: Config): void => {
 
     const downloadLink = document.createElement('a')
     downloadLink.href = buildedURI
-    downloadLink.download = `${branding.siteId}-${date}.gpx`
+    downloadLink.download = `${branding.siteName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${date}.gpx`
     document.body.appendChild(downloadLink)
     downloadLink.click()
     document.body.removeChild(downloadLink)

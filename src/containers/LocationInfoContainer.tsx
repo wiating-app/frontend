@@ -1,6 +1,6 @@
 import React from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Helmet } from 'react-helmet-async'
+import { Helmet } from 'react-helmet'
 import { useHistory, useLocation, useParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { getPoint } from '../api/getPoint'
